@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carlos Joaquin · AI Video Ads</title>
+<meta name="description" content="Carlos Joaquin directs, generates and edits AI video ads: cinematic dramas, 3D animation and song ads, UGC and VSLs for DTC brands.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.css">
+<style>
+:root{
+  --ink:#0b0a09; --panel:#141311; --raise:#1c1a17;
+  --bone:#ede8df; --soft:#bdb7ad; --mute:#857f76;
+  --line:rgba(237,232,223,.11); --line-2:rgba(237,232,223,.22);
+  --ember:#e2552f;
+  --serif:"Instrument Serif","Times New Roman",serif;
+  --sans:"Inter Tight",system-ui,-apple-system,"Helvetica Neue",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --gut:clamp(16px,4vw,56px);
+  --max:1360px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--bone);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+::selection{background:var(--bone);color:var(--ink)}
+:focus-visible{outline:1px solid var(--bone);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.label{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.012em;line-height:.98}
+.serif i{font-style:italic;color:var(--soft)}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:40;border-bottom:1px solid transparent;transition:background .4s,border-color .4s}
+.nav.on{background:rgba(11,10,9,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ember);box-shadow:0 0 0 4px rgba(226,85,47,.16)}
+.links{display:flex;align-items:center;gap:34px;font-size:14px;color:var(--soft)}
+.links a{transition:color .25s}
+.links a:hover{color:var(--bone)}
+.btn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 22px;border-radius:999px;font-size:14.5px;font-weight:500;border:1px solid var(--line-2);transition:background .3s,color .3s,border-color .3s;white-space:nowrap}
+.btn:hover{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.btn.fill{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.btn.fill:hover{background:transparent;color:var(--bone)}
+.btn.sm{height:38px;padding:0 16px;font-size:13.5px}
+.btn .ar{transition:translate .3s}
+.btn:hover .ar{translate:3px 0}
+@media(max-width:860px){.links a:not(.btn){display:none}}
+
+/* hero */
+.hero{padding:clamp(130px,19vh,200px) 0 0;position:relative}
+.hero::before{content:"";position:absolute;inset:0 0 auto 0;height:70vh;background:radial-gradient(60% 60% at 78% 0%,rgba(226,85,47,.10),transparent 70%);pointer-events:none}
+.hero h1{font-size:clamp(30px,8.3vw,140px);margin:clamp(14px,2vw,26px) 0 0;max-width:13ch}
+.hero-top{display:grid;grid-template-columns:minmax(0,1fr) clamp(104px,26vw,340px);gap:clamp(14px,4vw,64px);align-items:center}
+.portrait{position:relative;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:saturate(.9) contrast(1.03)}
+.portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(11,10,9,.8))}
+.portrait figcaption{position:absolute;left:14px;bottom:13px;z-index:1;display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+@media(max-width:860px){.portrait{border-radius:10px}.portrait figcaption{display:none}.portrait::after{display:none}.hero{padding-top:112px}.hero .label{font-size:9px;letter-spacing:.12em}}
+.hero-row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:end;margin-top:clamp(32px,5vw,64px)}
+.hero p{font-size:clamp(17px,1.45vw,21px);color:var(--soft);max-width:46ch;line-height:1.5}
+.hero p b{color:var(--bone);font-weight:500}
+.cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:860px){.hero-row{grid-template-columns:1fr}.cta{justify-content:flex-start}}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:clamp(40px,6vw,80px)}
+.facts div{padding:22px 0 26px;display:flex;align-items:baseline;gap:14px}
+.facts div+div{border-left:1px solid var(--line);padding-left:clamp(14px,2.4vw,32px)}
+.facts strong{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.4vw,60px);line-height:1}
+.facts span{font-size:13.5px;color:var(--mute);line-height:1.35}
+@media(max-width:700px){.facts div{flex-direction:column;gap:6px}}
+
+/* reel strip */
+.strip{overflow:hidden;padding:8px 0 0;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.strip-track{display:flex;gap:14px;width:max-content;animation:slide 70s linear infinite}
+.strip:hover .strip-track{animation-play-state:paused}
+.strip .card{width:clamp(150px,15vw,220px);flex:none}
+@keyframes slide{to{transform:translateX(calc(-50% - 7px))}}
+@media(prefers-reduced-motion:reduce){.strip{overflow-x:auto}.strip-track{animation:none}}
+
+/* card */
+.card{position:relative;display:block;width:100%;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:var(--panel);text-align:left;isolation:isolate}
+.card img{width:100%;height:100%;object-fit:cover;transition:scale .9s cubic-bezier(.2,.7,.1,1),filter .5s;filter:saturate(.92)}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,9,0) 45%,rgba(11,10,9,.88) 100%);z-index:1}
+.card:hover img{scale:1.045;filter:saturate(1.05)}
+.card .meta{position:absolute;left:14px;right:14px;bottom:13px;z-index:2}
+.card .meta,.card .t,.card .s{display:block}
+.card .t{font-size:15px;font-weight:500;line-height:1.2;letter-spacing:-.005em}
+.card .s{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--soft);margin-top:6px;opacity:.85}
+.card .play{position:absolute;top:12px;right:12px;z-index:2;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(11,10,9,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line-2);opacity:0;scale:.85;transition:opacity .3s,scale .3s}
+.card:hover .play,.card:focus-visible .play{opacity:1;scale:1}
+.card .play svg{width:10px;height:10px;margin-left:2px;fill:var(--bone)}
+.card .win{position:absolute;top:12px;left:12px;z-index:2;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;padding:5px 8px;border-radius:999px;background:var(--bone);color:var(--ink)}
+
+/* sections */
+section{padding:clamp(88px,12vw,170px) 0 0}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px 40px;align-items:start;border-top:1px solid var(--line);padding-top:26px;margin-bottom:clamp(36px,5vw,64px)}
+.head h2{font-size:clamp(40px,6.2vw,92px)}
+.head p{color:var(--soft);max-width:48ch;margin-top:20px}
+@media(max-width:860px){.head{grid-template-columns:1fr}}
+
+/* selected */
+.sel{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.sel .card:nth-child(1),.sel .card:nth-child(2){grid-column:span 3;aspect-ratio:4/3.5}
+.sel .card:nth-child(n+3){grid-column:span 1}
+.sel .card:nth-child(1) .t,.sel .card:nth-child(2) .t{font-family:var(--serif);font-size:clamp(28px,3.2vw,46px);font-weight:400;line-height:1}
+.sel .card:nth-child(1) .meta,.sel .card:nth-child(2) .meta{left:24px;bottom:22px}
+@media(max-width:1000px){.sel{grid-template-columns:repeat(2,1fr)}.sel .card:nth-child(1),.sel .card:nth-child(2){grid-column:span 2;aspect-ratio:4/4.4}.sel .card:nth-child(n+3){grid-column:span 1}}
+
+/* formats */
+.fmt{border-bottom:1px solid var(--line)}
+.fmt-row{display:grid;grid-template-columns:120px minmax(0,1.1fr) minmax(0,1fr) auto;gap:28px;align-items:center;padding:34px 0;border-top:1px solid var(--line);width:100%;text-align:left;transition:padding .45s cubic-bezier(.2,.7,.1,1)}
+.fmt-row:hover{padding-left:14px}
+.fmt-row h3{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.6vw,66px);line-height:1;letter-spacing:-.012em}
+.fmt-row p{color:var(--soft);font-size:15.5px;max-width:44ch}
+.peek{display:flex}
+.peek img{width:58px;aspect-ratio:9/16;object-fit:cover;border-radius:6px;border:2px solid var(--ink);margin-left:-16px;transition:margin .45s cubic-bezier(.2,.7,.1,1)}
+.fmt-row:hover .peek img{margin-left:-4px}
+@media(max-width:860px){.fmt-row{grid-template-columns:1fr auto;gap:12px 16px}.fmt-row .label{grid-column:1/-1}.fmt-row p{grid-column:1/-1;grid-row:3}.peek img{width:44px}}
+
+/* library */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.tab{height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);font-size:14px;color:var(--soft);display:inline-flex;align-items:center;gap:9px;transition:all .3s}
+.tab sup{font-family:var(--mono);font-size:10px;color:var(--mute);transition:color .3s}
+.tab:hover{border-color:var(--line-2);color:var(--bone)}
+.tab[aria-selected=true]{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.tab[aria-selected=true] sup{color:rgba(11,10,9,.55)}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}}
+.grid .card{animation:rise .7s cubic-bezier(.2,.7,.1,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@media(prefers-reduced-motion:reduce){.grid .card{animation:none}}
+.more{display:flex;justify-content:center;margin-top:36px}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.step{padding:30px 26px 36px 0}
+.step+.step{border-left:1px solid var(--line);padding-left:26px}
+.step h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,2.6vw,38px);line-height:1.05;margin:44px 0 12px}
+.step p{color:var(--soft);font-size:15.5px}
+.step .out{margin-top:22px;font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mute)}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}.step:nth-child(3){border-left:0;padding-left:0}.step:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}.step+.step{border-left:0;padding-left:0;border-top:1px solid var(--line)}.step h3{margin-top:22px}}
+.kit{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px;align-items:center}
+.kit span:not(.label){font-size:13.5px;color:var(--soft);padding:8px 14px;border:1px solid var(--line);border-radius:999px}
+.kit .label{margin-right:10px}
+
+/* contact */
+.contact{padding-bottom:clamp(70px,9vw,120px)}
+.contact .box{border-top:1px solid var(--line);padding-top:26px}
+.contact h2{font-size:clamp(54px,11vw,180px);margin:30px 0 clamp(30px,4vw,54px);max-width:11ch}
+.contact .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.contact .btn{height:58px;padding:0 30px;font-size:16px}
+.mail{font-family:var(--mono);font-size:13px;color:var(--mute);margin-left:8px}
+footer{border-top:1px solid var(--line);padding:26px 0 34px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(6,5,5,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.modal.open{display:flex;animation:fade .3s both}
+@keyframes fade{from{opacity:0}}
+.sheet{display:flex;flex-direction:column;gap:14px;height:min(88vh,860px);max-width:100%}
+.frame{flex:1;min-height:0;aspect-ratio:9/16;max-width:100%;border-radius:12px;overflow:hidden;background:#000;border:1px solid var(--line);margin:0 auto}
+.frame iframe{width:100%;height:100%;border:0;display:block}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:18px}
+.bar .t{font-size:15px;font-weight:500}
+.bar a{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--soft);white-space:nowrap}
+.bar a:hover{color:var(--bone)}
+.x{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2);font-size:18px;line-height:1;transition:background .3s,color .3s}
+.x:hover{background:var(--bone);color:var(--ink)}
+.w{display:inline-block}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="dot"></span>Carlos Joaquin</a>
+    <nav class="links">
+      <a href="#work">Work</a>
+      <a href="#formats">Formats</a>
+      <a href="#library">Library</a>
+      <a href="#process">Process</a>
+      <a class="btn sm" href="#contact">Work with me</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <div>
+          <div class="label">AI ad creative · Direct response video</div>
+          <h1 class="serif" data-split>AI video ads, <i>directed to sell.</i></h1>
+        </div>
+        <figure class="portrait" id="portrait">
+          <img src="img/carlos.jpg" alt="Portrait of Carlos Joaquin" width="865" height="1300">
+          <figcaption><span class="dot"></span>Carlos Joaquin</figcaption>
+        </figure>
+      </div>
+      <div class="hero-row">
+        <p data-reveal>I'm Carlos. Send me a brief or a script and I return finished ads: <b>cinematic AI dramas</b>, <b>3D animation and song ads</b>, <b>UGC and VSLs</b>. Written, generated, edited and delivered with hooks ready to test.</p>
+        <div class="cta" data-reveal>
+          <a class="btn fill" href="#contact">Work with me <span class="ar">→</span></a>
+          <a class="btn" href="#work">See the work</a>
+        </div>
+      </div>
+      <div class="facts" data-reveal>
+        <div><strong>90</strong><span>finished ads<br>in the library</span></div>
+        <div><strong>3</strong><span>formats: drama,<br>animation, UGC &amp; VSL</span></div>
+        <div><strong>4</strong><span>languages: English,<br>German, French, Spanish</span></div>
+      </div>
+    </div>
+    <div class="strip" aria-label="Recent work"><div class="strip-track" id="strip"></div></div>
+  </div>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="head">
+        <div class="label">01 — Selected work</div>
+        <div>
+          <h2 class="serif" data-split>Eight ads. <i>Press play.</i></h2>
+          <p data-reveal>One strong piece from each style. Every ad plays with sound.</p>
+        </div>
+      </div>
+      <div class="sel" id="sel"></div>
+    </div>
+  </section>
+
+  <section id="formats">
+    <div class="wrap">
+      <div class="head">
+        <div class="label">02 — Formats</div>
+        <div>
+          <h2 class="serif" data-split>Three ways <i>to tell it.</i></h2>
+          <p data-reveal>The product decides the format. Each one is built on the same direct-response spine: hook, story, proof, offer.</p>
+        </div>
+      </div>
+      <div class="fmt" id="fmt"></div>
+    </div>
+  </section>
+
+  <section id="library">
+    <div class="wrap">
+      <div class="head">
+        <div class="label">03 — The library</div>
+        <div>
+          <h2 class="serif" data-split>All of it, <i>by format.</i></h2>
+        </div>
+      </div>
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <div class="grid" id="grid"></div>
+      <div class="more"><button class="btn" id="more"></button></div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="head">
+        <div class="label">04 — Process</div>
+        <div>
+          <h2 class="serif" data-split>You send the brief. <i>I handle the rest.</i></h2>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step" data-reveal><div class="label">01</div><h3>Brief</h3><p>Product, angle and a reference ad. I break down why the reference works and turn it into a plan for yours.</p><div class="out">Out · Shot plan</div></div>
+        <div class="step" data-reveal><div class="label">02</div><h3>Direction</h3><p>Look, characters, voices and locations are locked before anything is generated, so every scene matches.</p><div class="out">Out · Style + cast</div></div>
+        <div class="step" data-reveal><div class="label">03</div><h3>Generation</h3><p>Keyframes first, then clips, shot by shot. Faces, hands and product are checked and redone until they hold.</p><div class="out">Out · Approved clips</div></div>
+        <div class="step" data-reveal><div class="label">04</div><h3>Edit + hooks</h3><p>Cut for pace, captioned and sound-designed. Multiple hooks on one body, so you can test and scale the winner.</p><div class="out">Out · Launch-ready files</div></div>
+      </div>
+      <div class="kit" data-reveal>
+        <span class="label">Toolkit</span>
+        <span>Higgsfield</span><span>Google Flow</span><span>Kling</span><span>Seedance</span><span>ElevenLabs</span><span>CapCut Pro</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="box">
+        <div class="label">05 — Contact</div>
+        <h2 class="serif" data-split>Got a product? <i>Send the brief.</i></h2>
+        <div class="row" data-reveal>
+          <a class="btn fill" id="mailbtn" href="#">Email me <span class="ar">→</span></a>
+          <button class="btn" id="copy">Copy address</button>
+          <span class="mail" id="mailtxt"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="label">© <span id="yr"></span> Carlos Joaquin</span>
+    <span class="label">AI drama · Animation · UGC &amp; VSL</span>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Video player">
+  <button class="x" id="close" aria-label="Close">✕</button>
+  <div class="sheet">
+    <div class="frame" id="frame"></div>
+    <div class="bar"><span class="t" id="mt"></span><a id="ml" target="_blank" rel="noopener">Open in Drive ↗</a></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
+<script>
+/* ── Content. Edit here: [driveId, format, title, tag, winner?] ── */
+const EMAIL = ['cjoaquintorres','gmail.com'].join('@');
+const FORMATS = {
+  drama:{name:'AI Drama', blurb:'Cinematic short films with a product at the turn. Consistent characters, real tension, a reason to keep watching.'},
+  anim:{name:'Animation', blurb:'Pixar-style 3D, song ads, mascots and explainers. Complex mechanisms made simple, and hard to scroll past.'},
+  ugc:{name:'UGC & VSL', blurb:'Realistic AI creators, street interviews, podcasts, doctor reactions and long-form sales letters.'}
+};
+const ADS = [
+['1Dh9r9aD_Is1_FPqIsI1zbElWG65WPaGh','drama','The Judge','Drama · English'],
+['1uXKu1DjPfsTl3mspSsh1zBXVo8Nc2Lf6','drama','The Note','Drama · English'],
+['1p4SZevNuFc9bYa_Jzlpm--tvf7UbMamH','drama','The Counter','Drama · English'],
+['1f2Kisu1J_p3Nz4hg3MgYkB5yo4uG_5-o','drama','Twenty Years','Drama · English'],
+['164MIna_ahToEce9JlC5zrDQM5nqGiZwe','drama','The Porch','Drama · Hook 1'],
+['1_4T77DG5_57kJHTso6USa2z4Br_TRarC','drama','Home Late','Drama · Hook 2'],
+['1RbWGnJqsap-u77qJVTKn9YvTRj9SMPcn','drama','The Delivery','Drama · Spanish'],
+['1qeLA4Tc2qrAoCOA3J0M2cZn0mTEoCg_A','drama','The Door','Drama · Spanish'],
+['1fvZs54NeKdvYVnGOByiImpofq6n4hxTG','drama','Are Those Bugs?','Drama · English'],
+['1pcYLMwO2y3RW50tpiOu5wJOp-fOURIbE','drama','Medical Series','Drama · Episode'],
+['1FDHyRlKaNOX0TpRPm_9C6p2R7BIbNiyO','drama','The Necklace','Drama'],
+['1PNMJxgUVeKHjdguW5X2u1KoG3VYm-B6V','drama','The Collar','Drama'],
+['1wU6UHvSWnNHQkHACLC3kEpXkYPc4ATc7','drama','The Counter · Alt cut','Drama · Version B'],
+
+['18sKraMCi2Ng9JR9NpWZiwfbvjaSx1Eoz','anim','Pixar-Style Song Ad','3D song · English'],
+['1uz8nvKBNzJpS-javt9PGa-GviLDhSBhr','anim','Skeleton Explainer','3D explainer · English'],
+['1HxN7OCuudrZ8Qt5Z6dlKtgeqdO21NOC3','anim','I Am Calcium','3D song · German'],
+['1cgfWWZQpbyjnJLAWq6t67Tbjf5XY-tzD','anim','That\'s Not You','Animation · English'],
+['10_uAGGyMwS942LzJCujt8pDtfLkoJnM6','anim','The Little Helper','3D mascot'],
+['1Qxje3rzkY6Uq9OZZMLZr1nG5jPTXz3Np','anim','The Spark','3D mascot'],
+['16NdilwCtdFKDybimN5X5UZjkSbVTuoZh','anim','Why They Can\'t Switch Off','2D explainer · German'],
+['1pNrD0rSzsHHBFQ_AFH5IPxNx0mKk6DpL','anim','Vintage Cartoon','1930s style · German'],
+['1Kcil0hNbp05gHchlYXT7H6GI2eG-Jwib','anim','She Ate Both','3D story · German'],
+['1kibehpzrn7YKc6AGepK_ODu_1bGxiu6f','anim','Dinner Again','3D story · German'],
+['13Pwfc52qPxbl0wEuiVwzMY8NqOuujVby','anim','The Green Hero','3D mascot · German'],
+['1iYkWc9kL1ZOysHuZgp1uVomQaWnvt261','anim','At the Pediatrician','3D story · German'],
+['1HIwmWuasAVY5VJ0HOp5fOHoJvwHJG7sp','anim','The Tasteless Multivitamin','3D mascot · German'],
+['1N33iLLU_q2zUCmliDbVrzAmfZcUdlNOj','anim','I Am GABA','3D mascot · German'],
+['1aOho_hDUETrTIDpNm2oK0Lud84-8v1Gz','anim','The Long Road','3D story'],
+['1a7g8TIUX8_JjvttmS7_pywTa1rH2wRO5','anim','My Man Told Me','Song drama · English'],
+['1cksqnuoEGJ_AYX2PZ0Vrk6butLvw6zB3','anim','My Daughter','Song drama · English'],
+['1shNL11deerwd7vAwQC52d9EDPLZhAa52','anim','We Don\'t Touch Fungus','Song drama · English'],
+['1pHkLll_pE4JjyiZ7rAbAhDa2ofEAP858','anim','The Wedding','Song drama · English'],
+['1v5JwQM7NExskasiy9EFEDlN6zg48ZWae','anim','Midnight','3D story'],
+['1j336waeVo2GkwWEhYY_tyo4CslExO4_J','anim','Dein Kind','3D story · German'],
+['1Knzgqe-WbmM8AzIDc6yo4B-HbPNjdMh9','anim','The Drops','3D story · German'],
+['1A9jazVbm4F1uEw0c5-f-m6IJAt7eyiub','anim','Liver Explainer','Explainer · English'],
+
+['10jEmgMB5LEjgBFUbaE4k4o0B6GvFlocw','ugc','Street Interview','Interview · English'],
+['1DHd5G2j9ZpDFnjcaGk4jcFJhmBX_H_qu','ugc','Podcast Storytelling','Podcast · English'],
+['1QkGw1Om_8WNQtbOEqoX0VBd9tJRyjNUG','ugc','The Doctor','Talking head',1],
+['1iK26gQtS_xjlDpDD1mTdAYc8vq_sApb7','ugc','Wake Up Exhausted','UGC',1],
+['1DJ_dV2F0zBlogxEKogmIttSTm26NMy6D','ugc','Before the Fix','Explainer',1],
+['1_qdLZKonUqkiLIxLOP7fBXKS3hrvEdqk','ugc','Two Mothers','UGC · English'],
+['1Hde-TCLKiuSjptdA1RsqWDwBxS7s9y14','ugc','The ID Photo','Skit · English'],
+['11DbGMvElpXDmH_RwyLl6yIuIH6QrbE5r','ugc','I\'m 61','Testimonial · English'],
+['1SXjWoNayAb2P4h9Usf3jXsR7HRHHfbqj','ugc','The Aesthetician','Car UGC · English'],
+['1W7NUOqTXp_8JcoLcr2UOZBkt842-Yh60','ugc','Rejected vs Approved','Expert · English'],
+['1S52uVwSfEju43x_EvBZiYhbsPUMdoe9e','ugc','The Neck Story','Storytelling VSL'],
+['1O2PjO14CPNPzswua2fzez-O0g8fD6ctm','ugc','From One and Done','VSL · English'],
+['1rPkCAKh8rS1FCQAORiLpHjtDJJJtjovZ','ugc','On Command','Doctor VSL · English'],
+['1uFmO2OlcUhVv64Vct6DI1K95Oocok0cy','ugc','Three Signs','Talking head + B-roll VSL'],
+['1PkbiaNJWlKGmTHNOKrqMZzn0dTWM_GiE','ugc','Baby Edges','AI storytelling · English'],
+['1RpDuRjS9L0ANrWszRGDLCZmS9yrlJ5oE','ugc','Micro-trottoir','Interview · French'],
+['12dtwYRqp5Ws2CxFrf2IA3yXd-mzURLKJ','ugc','Derm Rating','Expert · French'],
+['1Sgrc63h6F0XGWYgfHqcxJEmDpllP3B28','ugc','En los Brazos','UGC · Spanish'],
+['1mqnEOMn-G0IhatqP7C-o8zw-ZO3PNqzv','ugc','Si Ya No Te Tomas Fotos','UGC · Spanish'],
+['1BLhXzLKb_KjYlxqdst-OlzOZhOZ3iBPO','ugc','Nothing Works','Derm reaction · English'],
+['1AsVAX2Fe3pK96Y01inO4-FQihz-cvcnp','ugc','Skin After 50','Clinic skit · English'],
+['13Vb8mXHsAAK-WqxaGkP2ZMETgmUK6bM_','ugc','The Ampoule','UGC · English'],
+['1VDpo7G3TIbP-s-XmD_v5cKx_oTCiUikC','ugc','The Whiteboard','Expert · English'],
+['1aPlyOCXXTrHJBtPmDDws2pVvJFWNcNqO','ugc','Before / After','UGC · English'],
+['1Q3-gGIPz3yioWb2Ub7uYjKE-t1bsrPFq','ugc','I Stopped Thinking About Food','Testimonial · English'],
+['1do0SIuHqW5gfQyJ9JLZz7OihmFFfJp2P','ugc','It Was Never the Bra','Mechanism · English'],
+['1laZ_3Kzbio4EkCzoRl2QOxA5Dbjo5CEX','ugc','The Mirror','UGC'],
+['1iTzWLFNBhzW7o8rqjCm2z2TdYaCnyBPh','ugc','Between 48 and 51','Storytelling UGC'],
+['1mz7bb05lGapWTSA051EeEl-KhVXmPW9D','ugc','The 30 Second Test','Explainer · English'],
+['1r4o_PjuO6LQe26vKZPFjgvIphkIJuxK5','ugc','Skip the Coffee','Founder · English'],
+['1xd54XZvyp7aojxsPngr-omQCTfAsSpue','ugc','Every Morning','Cinematic UGC'],
+['1mQ-JgqEhYYm4C8Mr-gVu_I2o1ISYM5J3','ugc','Never Gonna Try','UGC · English'],
+['1XOiJb1itxxorz6YxHEaP7x2J_eiAdNSd','ugc','I Bought My Man One','UGC · English'],
+['1I6e1CLYYVZuB6txmphSXjea_uQ7d1JR5','ugc','At 52','Couple testimonial'],
+['1bzs-gxZjRPtKKlyWdmdwXl2fLTf_SChO','ugc','Late Night','UGC'],
+['1J8G2PzsWivN2uIDwCa_OMUR-J89hk7Zc','ugc','Most Women in Therapy','UGC · English'],
+['1OTvSdLX9Y105fB8Zt2oxobg_F8RibfLz','ugc','The Weekender','Product ad'],
+['1ICoVsGe9oItVRBFDdlMxceqIED_tcBCa','ugc','Breakfast','Mom UGC'],
+['1H1BYaL8G0bwdROLAH5gLo09BZIgw4VJU','ugc','Best Tip for Moms','Interview · English'],
+['1gBU4PnrPvLtIRQr5NXVJ6Jmga5vcgwHC','ugc','The Comment','Doctor reaction · English'],
+['1QEqRZjOXz5EyUZ8wSE_FwMbd5yDUzN6t','ugc','A Huge Difference','Mom UGC · Hook 1'],
+['1rPEdoFiWnS73YDPI_4NM_oOVJHSaJldZ','ugc','The Meltdowns','Mom UGC · Hook 2'],
+['10lGFS9hE8isGfl58vo1wl6ilzcQiBMnD','ugc','Never Stops Moving','UGC · English'],
+['1I49sHnrTCMpO4KxLS6Z1VkkhWnOSr4cO','ugc','The Car Seat','UGC'],
+['1P_TXMOsfDnIe54mlUV51QyQIlvfKXMgr','ugc','Der beste Tipp','Interview · German'],
+['1YIm3En6KnqH0k7mKspLHEdDr7ooZmyKz','ugc','Der Kinderarzt','Doctor reaction · German'],
+['1Zbh6qF2gQ4ALg5OFrQl0T2ML4ILwlq7D','ugc','Blass und Müde','Talking head · German'],
+['1oGgKbH40wiFJ-3nMKWLBGGCHLOUUpbmW','ugc','Greens Powder','Product ad · German'],
+['1xixN3WLGPOgCDIU9msH-t8ubObTu9D8M','ugc','At the Table','UGC · German'],
+['1hoIwVAKuxC8iT_cYySne1a8qiOT7EuuG','ugc','First Taste','UGC · German · V1'],
+['1W2wrl5IY7StpghezUbGM2d8HxAMiChmB','ugc','The Garden','UGC · German · V3'],
+['1rCkd04ATA70jqK2yQ17vQyi8coipwTZV','ugc','Asks for It Himself','UGC · German · V4'],
+['17G62JO43VwEUt5vHHkkZt86Q38E7_91m','ugc','The Pharmacist','Expert · 4:5 long'],
+['1elgemuSR99Ok3hKLyJDEETVVlh6XnbaD','ugc','The Pharmacist · Short','Expert · 4:5 short']
+];
+const FEATURED = ['1Dh9r9aD_Is1_FPqIsI1zbElWG65WPaGh','18sKraMCi2Ng9JR9NpWZiwfbvjaSx1Eoz','1uXKu1DjPfsTl3mspSsh1zBXVo8Nc2Lf6','1uz8nvKBNzJpS-javt9PGa-GviLDhSBhr','10jEmgMB5LEjgBFUbaE4k4o0B6GvFlocw','1DHd5G2j9ZpDFnjcaGk4jcFJhmBX_H_qu','1HxN7OCuudrZ8Qt5Z6dlKtgeqdO21NOC3','1QkGw1Om_8WNQtbOEqoX0VBd9tJRyjNUG'];
+const STRIP = ['1Dh9r9aD_Is1_FPqIsI1zbElWG65WPaGh','10_uAGGyMwS942LzJCujt8pDtfLkoJnM6','10jEmgMB5LEjgBFUbaE4k4o0B6GvFlocw','1uXKu1DjPfsTl3mspSsh1zBXVo8Nc2Lf6','1HxN7OCuudrZ8Qt5Z6dlKtgeqdO21NOC3','1DHd5G2j9ZpDFnjcaGk4jcFJhmBX_H_qu','1RbWGnJqsap-u77qJVTKn9YvTRj9SMPcn','1uz8nvKBNzJpS-javt9PGa-GviLDhSBhr','1_qdLZKonUqkiLIxLOP7fBXKS3hrvEdqk','1qeLA4Tc2qrAoCOA3J0M2cZn0mTEoCg_A','1Qxje3rzkY6Uq9OZZMLZr1nG5jPTXz3Np','1Hde-TCLKiuSjptdA1RsqWDwBxS7s9y14'];
+
+const $ = s => document.querySelector(s);
+const byId = Object.fromEntries(ADS.map(a => [a[0], a]));
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PLAY = '<span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span>';
+function card(a, i = 0){
+  return `<button class="card" data-id="${a[0]}" style="animation-delay:${Math.min(i,11)*40}ms" aria-label="Play ${esc(a[2])}">
+    <img src="thumbs/${a[0]}.jpg" alt="" loading="lazy">${a[4] ? '<span class="win">Winning ad</span>' : ''}${PLAY}
+    <span class="meta"><span class="t">${esc(a[2])}</span><span class="s">${esc(a[3])}</span></span></button>`;
+}
+
+/* hero strip */
+const stripHtml = STRIP.map(id => card(byId[id])).join('');
+$('#strip').innerHTML = stripHtml + stripHtml;
+$('#strip').querySelectorAll('.card').forEach((c,i) => { c.style.animation = 'none'; if (i >= STRIP.length) c.tabIndex = -1; });
+
+/* selected */
+$('#sel').innerHTML = FEATURED.map(id => card(byId[id])).join('');
+
+/* formats */
+const count = k => ADS.filter(a => a[1] === k).length;
+$('#fmt').innerHTML = Object.entries(FORMATS).map(([k,f],i) => `
+  <button class="fmt-row" data-go="${k}" data-reveal>
+    <span class="label">0${i+1} · ${count(k)} ads</span>
+    <h3>${f.name}</h3>
+    <p>${f.blurb}</p>
+    <span class="peek">${ADS.filter(a => a[1]===k).slice(0,4).map(a => `<img src="thumbs/${a[0]}.jpg" alt="" loading="lazy">`).join('')}</span>
+  </button>`).join('');
+
+/* library */
+let cur = 'drama', all = false; const PAGE = 12;
+$('#tabs').innerHTML = Object.entries(FORMATS).map(([k,f]) => `<button class="tab" role="tab" data-k="${k}">${f.name}<sup>${count(k)}</sup></button>`).join('');
+function render(){
+  const list = ADS.filter(a => a[1] === cur);
+  $('#grid').innerHTML = (all ? list : list.slice(0, PAGE)).map(card).join('');
+  document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.k === cur));
+  const m = $('#more'); m.parentElement.style.display = list.length > PAGE ? '' : 'none';
+  m.textContent = all ? 'Show fewer' : `Show all ${list.length}`;
+  if (window.ScrollTrigger) ScrollTrigger.refresh();
+}
+$('#tabs').addEventListener('click', e => { const t = e.target.closest('.tab'); if (t){ cur = t.dataset.k; all = false; render(); } });
+$('#more').addEventListener('click', () => { all = !all; render(); if (!all) go('#library'); });
+render();
+
+/* contact */
+$('#mailbtn').href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Ad brief');
+$('#mailtxt').textContent = EMAIL;
+$('#copy').addEventListener('click', async e => {
+  try { await navigator.clipboard.writeText(EMAIL); e.target.textContent = 'Copied'; } catch { e.target.textContent = EMAIL; }
+  setTimeout(() => e.target.textContent = 'Copy address', 1800);
+});
+$('#yr').textContent = new Date().getFullYear();
+
+/* motion */
+let lenis = null;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function go(sel){ const el = $(sel); if (!el) return; lenis ? lenis.scrollTo(el, {offset:-40}) : el.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); }
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (a && a.getAttribute('href').length > 1){ e.preventDefault(); go(a.getAttribute('href')); }
+  const f = e.target.closest('[data-go]');
+  if (f){ cur = f.dataset.go; all = false; render(); go('#library'); }
+  const c = e.target.closest('.card');
+  if (c) openAd(c.dataset.id);
+});
+addEventListener('scroll', () => $('#nav').classList.toggle('on', scrollY > 30), {passive:true});
+
+if (window.gsap && !reduce){
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+  if (window.Lenis){
+    lenis = new Lenis({autoRaf:false});
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+  document.fonts.ready.then(() => {
+    document.querySelectorAll('[data-split]').forEach(el => {
+      const s = SplitText.create(el, {type:'words', mask:'words', wordsClass:'w'});
+      gsap.from(s.words, {yPercent:110, duration:1, ease:'expo.out', stagger:.05,
+        scrollTrigger:{trigger:el, start:'top 90%'}});
+    });
+    gsap.utils.toArray('[data-reveal]').forEach(el => {
+      gsap.from(el, {y:28, opacity:0, duration:.9, ease:'power3.out', scrollTrigger:{trigger:el, start:'top 90%'}});
+    });
+    gsap.from('#sel .card', {y:50, opacity:0, duration:1, ease:'power3.out', stagger:.07, scrollTrigger:{trigger:'#sel', start:'top 82%'}});
+    gsap.from('#portrait', {opacity:0, y:30, scale:1.03, duration:1.3, ease:'power3.out', delay:.15});
+    gsap.from('#strip', {opacity:0, y:40, duration:1.2, ease:'power3.out', delay:.35});
+  });
+}
+
+/* player */
+const modal = $('#modal');
+function openAd(id){
+  const a = byId[id]; if (!a) return;
+  $('#frame').innerHTML = `<iframe src="https://drive.google.com/file/d/${id}/preview" allow="autoplay; fullscreen" allowfullscreen title="${esc(a[2])}"></iframe>`;
+  $('#mt').textContent = a[2];
+  $('#ml').href = `https://drive.google.com/file/d/${id}/view`;
+  modal.classList.add('open'); document.body.style.overflow = 'hidden'; lenis && lenis.stop();
+  $('#close').focus();
+}
+function closeAd(){ modal.classList.remove('open'); $('#frame').innerHTML = ''; document.body.style.overflow = ''; lenis && lenis.start(); }
+$('#close').addEventListener('click', closeAd);
+modal.addEventListener('click', e => { if (e.target === modal) closeAd(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeAd(); });
+</script>
+</body>
+</html>
